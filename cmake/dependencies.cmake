@@ -1,9 +1,9 @@
 include_guard(GLOBAL)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    include("${CMAKE_CURRENT_LIST_DIR}/platform_linux.cmake")
+    include("${CMAKE_CURRENT_LIST_DIR}/Linux.cmake")
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
-    include("${CMAKE_CURRENT_LIST_DIR}/platform_macos.cmake")
+    include("${CMAKE_CURRENT_LIST_DIR}/MacOS.cmake")
 else()
     set(BUFFALO_USE_ONEMKL OFF CACHE BOOL "Disable oneMKL on unsupported OS" FORCE)
     option(BUFFALO_USE_JEMALLOC "Enable jemalloc" OFF)

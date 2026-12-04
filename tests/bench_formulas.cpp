@@ -1,5 +1,5 @@
 
-#include "buffalo/core/formulas.hpp"
+#include "core/formulas.hpp"
 
 #include <benchmark/benchmark.h>
 #include <cstddef>

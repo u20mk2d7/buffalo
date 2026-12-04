@@ -1,4 +1,4 @@
-#include "buffalo/core/formulas.hpp"
+#include "core/formulas.hpp"
 
 #include <array>
 #include <gtest/gtest.h>

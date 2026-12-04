@@ -15,6 +15,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.cmake")
 add_library(buffalo_lib STATIC
     src/core/formulas.cpp
 )
+
 add_library(buffalo::buffalo ALIAS buffalo_lib)
 
 target_compile_features(buffalo_lib PUBLIC cxx_std_23)

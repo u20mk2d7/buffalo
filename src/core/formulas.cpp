@@ -1,7 +1,11 @@
-#include "buffalo/core/formulas.hpp"
+#include "core/formulas.hpp"
 
 #include <cmath>
 #include <numeric>
+#include <span>
+#include <array>
+#include <iostream>
+#include <span>
 
 namespace buffalo::core
 {
