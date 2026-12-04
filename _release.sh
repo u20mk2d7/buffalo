@@ -17,8 +17,8 @@ find ./ -type f \( \
 # =========================================================
 
 echo "=== Installing Conan dependencies library ==="
-conan create . --build=missing --profile=release-llvm
-conan install . --build=missing --profile=release-llvm
+conan create . --build=missing --profile=default
+conan install . --build=missing --profile=default
 
 echo "=== Configuring & Compiling ==="
 cmake --preset conan-release
