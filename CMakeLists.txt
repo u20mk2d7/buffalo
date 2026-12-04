@@ -35,9 +35,16 @@ target_link_libraries(buffalo_lib
         Armadillo::Armadillo
 )
 
-if(BUFFALO_USE_ONEMKL)
-    # Verify exact MKL CMake targets (e.g. MKL::MKL) from your installed MKLConfig.cmake
+if(BUFFALO_USE_ONEMKL AND TARGET MKL::MKL)
     target_link_libraries(buffalo_lib PRIVATE MKL::MKL)
+endif()
+
+if(BUFFALO_USE_JEMALLOC)
+    if(TARGET jemalloc::jemalloc)
+        target_link_libraries(buffalo_lib PRIVATE jemalloc::jemalloc)
+    elseif(TARGET unofficial::jemalloc::jemalloc)
+        target_link_libraries(buffalo_lib PRIVATE unofficial::jemalloc::jemalloc)
+    endif()
 endif()
 
 target_compile_options(buffalo_lib PRIVATE -Wall -Wextra -Wpedantic)

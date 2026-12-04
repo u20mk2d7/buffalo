@@ -1,12 +1,18 @@
 include_guard(GLOBAL)
 
-option(BUFFALO_USE_ONEMKL "Enable Intel oneMKL" ON)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    include("${CMAKE_CURRENT_LIST_DIR}/platform_linux.cmake")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    include("${CMAKE_CURRENT_LIST_DIR}/platform_macos.cmake")
+else()
+    set(BUFFALO_USE_ONEMKL OFF CACHE BOOL "Disable oneMKL on unsupported OS" FORCE)
+    option(BUFFALO_USE_JEMALLOC "Enable jemalloc" OFF)
+endif()
 
 find_package(flatbuffers CONFIG REQUIRED)
 find_package(Eigen3 CONFIG REQUIRED)
 find_package(dlib CONFIG REQUIRED)
 find_package(Armadillo REQUIRED)
-find_package(jemalloc REQUIRED)
 
 if(Armadillo_FOUND AND NOT TARGET Armadillo::Armadillo)
     add_library(Armadillo::Armadillo INTERFACE IMPORTED)
@@ -14,13 +20,6 @@ if(Armadillo_FOUND AND NOT TARGET Armadillo::Armadillo)
         INTERFACE_INCLUDE_DIRECTORIES "${ARMADILLO_INCLUDE_DIRS}"
         INTERFACE_LINK_LIBRARIES "${ARMADILLO_LIBRARIES}"
     )
-endif()
-
-if(BUFFALO_USE_ONEMKL)
-    set(MKL_LINK "static")
-    set(MKL_INTERFACE "lp64")
-    set(MKL_THREADING "intel_thread")
-    find_package(MKL CONFIG REQUIRED)
 endif()
 
 if(BUILD_TESTING)
