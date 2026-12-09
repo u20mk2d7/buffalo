@@ -31,7 +31,6 @@ target_include_directories(buffalo_lib
 target_link_libraries(buffalo_lib
     PRIVATE
         flatbuffers::flatbuffers
-        dlib::dlib
         Armadillo::Armadillo
         mlpack::mlpack
         cereal::cereal

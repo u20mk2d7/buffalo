@@ -28,21 +28,15 @@ struct PriceTicks
 
   [[nodiscard]] friend constexpr PriceTicks operator+(PriceTicks a,
                                                       PriceTicks b) noexcept
-  {
-    return PriceTicks{a.ticks + b.ticks};
-  }
+  { return PriceTicks{a.ticks + b.ticks}; }
 
   [[nodiscard]] friend constexpr PriceTicks operator-(PriceTicks a,
                                                       PriceTicks b) noexcept
-  {
-    return PriceTicks{a.ticks - b.ticks};
-  }
+  { return PriceTicks{a.ticks - b.ticks}; }
 
   [[nodiscard]] friend constexpr bool operator==(const PriceTicks &a,
                                                  const PriceTicks &b) noexcept
-  {
-    return a.ticks == b.ticks;
-  };
+  { return a.ticks == b.ticks; };
 };
 
 // Represents a quantity using integer lots.
@@ -52,21 +46,15 @@ struct QtyLots
 
   [[nodiscard]] friend constexpr QtyLots operator+(QtyLots a,
                                                    QtyLots b) noexcept
-  {
-    return QtyLots{a.lots + b.lots};
-  }
+  { return QtyLots{a.lots + b.lots}; }
 
   [[nodiscard]] friend constexpr QtyLots operator-(QtyLots a,
                                                    QtyLots b) noexcept
-  {
-    return QtyLots{a.lots - b.lots};
-  }
+  { return QtyLots{a.lots - b.lots}; }
 
   [[nodiscard]] friend constexpr bool operator==(const QtyLots &a,
                                                  const QtyLots &b) noexcept
-  {
-    return a.lots == b.lots;
-  };
+  { return a.lots == b.lots; };
 };
 
 // Converts a currency price into integer ticks using the active rounding mode
@@ -93,17 +81,13 @@ struct QtyLots
 
 [[nodiscard]] constexpr double tickToPrice(PriceTicks p,
                                            double tickSize) noexcept
-{
-  return static_cast<double>(p.ticks) * tickSize;
-}
+{ return static_cast<double>(p.ticks) * tickSize; }
 
 #if defined(__SIZEOF_INT128__)
 // Raw tick-lot product in __int128 to prevent int64_t overflow.
 [[nodiscard]] constexpr __int128 rawTickLotProduct(PriceTicks p,
                                                    QtyLots q) noexcept
-{
-  return static_cast<__int128>(p.ticks) * static_cast<__int128>(q.lots);
-}
+{ return static_cast<__int128>(p.ticks) * static_cast<__int128>(q.lots); }
 
 // Converts __int128 to int64_t if within range; otherwise returns std::nullopt.
 [[nodiscard]] constexpr std::optional<std::int64_t>

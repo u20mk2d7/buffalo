@@ -10,7 +10,6 @@ else()
 endif()
 
 find_package(flatbuffers REQUIRED)
-find_package(dlib REQUIRED)
 find_package(Armadillo REQUIRED)
 find_package(flatbuffers REQUIRED)
 find_package(mlpack REQUIRED)
