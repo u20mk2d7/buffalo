@@ -13,7 +13,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.cmake")
 
 # --- Library Target ------------------------------------------------------------
 add_library(buffalo_lib STATIC
-    src/core/formulas.cpp
+    src/tick_math.cpp
 )
 
 add_library(buffalo::buffalo ALIAS buffalo_lib)
@@ -31,9 +31,10 @@ target_include_directories(buffalo_lib
 target_link_libraries(buffalo_lib
     PRIVATE
         flatbuffers::flatbuffers
-        Eigen3::Eigen
         dlib::dlib
         Armadillo::Armadillo
+        mlpack::mlpack
+        cereal::cereal
 )
 
 if(BUFFALO_USE_ONEMKL AND TARGET MKL::MKL)

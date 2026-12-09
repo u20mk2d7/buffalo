@@ -1,5 +1,5 @@
 add_executable(buffalo_tests
-    test_formulas.cpp
+    test_tick_math.hpp
 )
 
 target_link_libraries(buffalo_tests
@@ -12,7 +12,7 @@ include(GoogleTest)
 gtest_discover_tests(buffalo_tests)
 
 add_executable(buffalo_benchmarks
-    bench_formulas.cpp
+    bench_tick_math.hpp
 )
 
 target_link_libraries(buffalo_benchmarks

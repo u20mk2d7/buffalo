@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: build/Release
+  Compiler: /usr/bin/clang++-19
+
+In your Neovim clangd setup, pass --query-driver=/usr/bin/clang++-* on cmd so clangd is allowed to query clang++-19 for built-in header paths (--std=c++23 and library includes in ~/.conan2 come from compile_commands.json itself).
+
+After building or changing CMake targets, run :LspRestart in Neovim if clangd hasn't reloaded the updated compile_commands.json.
