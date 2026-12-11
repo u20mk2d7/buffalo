@@ -18,6 +18,8 @@ class buffalo(ConanFile):
         self.requires("mlpack/4.4.0")
         self.requires("ensmallen/3.11.1", override=True)
         self.requires("cereal/1.3.2")
+        # ta-lib
+        # quantlib
 
     def layout(self):
         cmake_layout(self)

@@ -91,7 +91,7 @@ struct QtyLots
 
 // Converts __int128 to int64_t if within range; otherwise returns std::nullopt.
 [[nodiscard]] constexpr std::optional<std::int64_t>
-to_i64_checked(__int128 value) noexcept
+toI64Checked(__int128 value) noexcept
 {
   constexpr __int128 kMin = std::numeric_limits<std::int64_t>::min();
   constexpr __int128 kMax = std::numeric_limits<std::int64_t>::max();
@@ -120,5 +120,7 @@ to_i64_checked(__int128 value) noexcept
                                     static_cast<__int128>(entry_price.ticks);
   return price_diff_ticks * static_cast<__int128>(signed_position.lots);
 }
+
 #endif
+
 } // namespace buffalo::algebra
