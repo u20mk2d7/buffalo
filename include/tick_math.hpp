@@ -23,14 +23,10 @@ namespace buffalo::algebra
 {
 
 struct PriceTicks
-{
-  std::int64_t ticks{0};
-};
+{ std::int64_t ticks{0}; };
 
 struct QtyLots
-{
-  std::int64_t lots{0};
-};
+{ std::int64_t lots{0}; };
 
 /// Converts a currency price into integer ticks using the active rounding mode
 /// (default: round-to-nearest-even via std::nearbyint).
