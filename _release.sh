@@ -3,6 +3,7 @@ set -euo pipefail
 
 echo "=== Cleaning build directory ==="
 rm -rf build
+(venv) localhost@mac buffalo % ln -sf build/release/compile_commands.json compile_commands.json
 
 echo "=== Formatting source ==="
 find ./ -type f \( \
