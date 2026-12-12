@@ -16,7 +16,7 @@
 
 #include <cmath>
 #include <cstdint>
-#include <limits>
+#include <iostream>
 #include <optional>
 
 namespace buffalo::algebra
@@ -25,7 +25,13 @@ namespace buffalo::algebra
 struct PriceTicks
 {
   std::int64_t ticks{0};
+  bool operator==(const PriceTicks &) const = default;
 };
+
+inline std::ostream &operator<<(std::ostream &os, const PriceTicks &pt)
+{
+  return os << "PriceTicks{" << pt.ticks << "}";
+}
 
 struct QtyLots
 {

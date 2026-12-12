@@ -19,7 +19,8 @@ buffalo::algebra::priceToTick(double price, double tickSize)
   constexpr double kMin = -kMax;
 
   double scaled = std::nearbyint(price / tickSize);
-  if (scaled < kMin || scaled > kMax) { std::nullopt; }
+
+  if (scaled < kMin || scaled > kMax) { return std::nullopt; }
 
   return PriceTicks{static_cast<std::int64_t>(scaled)};
 }
@@ -27,4 +28,5 @@ buffalo::algebra::priceToTick(double price, double tickSize)
 double buffalo::algebra::tickToPrice(buffalo::algebra::PriceTicks priceTicks,
                                      double tickSize)
 {
+  return priceTicks.ticks * tickSize;
 }

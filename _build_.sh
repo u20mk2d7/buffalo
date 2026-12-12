@@ -26,7 +26,7 @@ cmake -S . -B "${BUILD_DIR}" -G Ninja \
 echo "=== Build ==="
 cmake --build "${BUILD_DIR}" --parallel
 
-cmake --build "${BUILD_DIR}" --target buffalo_benchmarks --parallel
+# cmake --build "${BUILD_DIR}" --target buffalo_benchmarks --parallel
 
 echo "=== Mode ==="
 case "${MODE}" in
@@ -34,11 +34,10 @@ case "${MODE}" in
   test)
     {
       ctest --test-dir "${BUILD_DIR}" --output-on-failure --parallel
-      ${BUILD_DIR}/tests/runUnitTests
-      ${BUILD_DIR}/tests/runUnitTests --gtest_filter='Suite.*'
-      ${BUILD_DIR}/tests/runUnitTests --gtest_list_tests
-      ${BUILD_DIR}/tests/runUnitTests --gtest_repeat=100 --gtest_shuffle   # catch flaky or order-dependent tests 
-      ${BUILD_DIR}/tests/buffalo_test
+      ${BUILD_DIR}/tests/buffalo_tests
+      ${BUILD_DIR}/tests/buffalo_tests --gtest_filter='Suite.*'
+      ${BUILD_DIR}/tests/buffalo_tests --gtest_list_tests
+      ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=100 --gtest_shuffle
     };;
 
   bench)
