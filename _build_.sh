@@ -35,9 +35,12 @@ case "${MODE}" in
     {
       ctest --test-dir "${BUILD_DIR}" --output-on-failure --parallel
       ${BUILD_DIR}/tests/buffalo_tests
+<<<<<<< HEAD
       ${BUILD_DIR}/tests/buffalo_tests --gtest_filter='Suite.*'
       ${BUILD_DIR}/tests/buffalo_tests --gtest_list_tests
       ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=5 --gtest_shuffle
+=======
+>>>>>>> 5c9ed65 (update)
     };;
 
   bench)
