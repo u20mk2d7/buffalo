@@ -12,31 +12,20 @@
  * How to prevent integer overflow using int64_t and __int128.
  * How to convert prices into ticks and quantities into lots safely.
  */
+
 #pragma once
 
-#include <cmath>
 #include <cstdint>
-#include <iostream>
 #include <optional>
 
 namespace buffalo::algebra
 {
 
 struct PriceTicks
-{
-  std::int64_t ticks{0};
-  bool operator==(const PriceTicks &) const = default;
-};
-
-inline std::ostream &operator<<(std::ostream &os, const PriceTicks &pt)
-{
-  return os << "PriceTicks{" << pt.ticks << "}";
-}
+{ std::int64_t ticks{0}; };
 
 struct QtyLots
-{
-  std::int64_t lots{0};
-};
+{ std::int64_t lots{0}; };
 
 /// Converts a currency price into integer ticks using the active rounding mode
 /// (default: round-to-nearest-even via std::nearbyint).
@@ -44,4 +33,6 @@ std::optional<PriceTicks> priceToTick(double price, double tickSize);
 
 double tickToPrice(PriceTicks p, double tickSize);
 
+double notionalCurrency(PriceTicks p, QtyLots q, double tickSize,
+                        double lotSize = 1.0);
 } // namespace buffalo::algebra

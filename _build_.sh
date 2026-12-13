@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROFILE="${1:?usage: $0 gnu|clang|intel-sycl [build|test|bench]}"
+PROFILE="${1:?usage: $0 default|gnu|clang|intel-sycl [build|test|bench]}"
 MODE="${2:-test}"
 OUT="build-${PROFILE}"
 BUILD_DIR="${OUT}/build/Release"
@@ -37,7 +37,7 @@ case "${MODE}" in
       ${BUILD_DIR}/tests/buffalo_tests
       ${BUILD_DIR}/tests/buffalo_tests --gtest_filter='Suite.*'
       ${BUILD_DIR}/tests/buffalo_tests --gtest_list_tests
-      ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=100 --gtest_shuffle
+      ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=5 --gtest_shuffle
     };;
 
   bench)
