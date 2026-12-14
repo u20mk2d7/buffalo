@@ -22,16 +22,14 @@ namespace buffalo::algebra
 {
 
 struct PriceTicks
-<<<<<<< HEAD
-{ std::int64_t ticks{0}; };
-=======
 {
   std::int64_t ticks{0};
 };
->>>>>>> 5c9ed65 (update)
 
 struct QtyLots
-{ std::int64_t lots{0}; };
+{
+  std::int64_t lots{0};
+};
 
 /// Converts a currency price into integer ticks using the active rounding mode
 /// (default: round-to-nearest-even via std::nearbyint).
@@ -40,10 +38,6 @@ std::optional<PriceTicks> priceToTick(double price, double tickSize);
 double tickToPrice(PriceTicks p, double tickSize);
 
 double notionalCurrency(PriceTicks p, QtyLots q, double tickSize,
-<<<<<<< HEAD
                         double lotSize = 1.0);
-=======
-                        double lotSize);
 
->>>>>>> 5c9ed65 (update)
 } // namespace buffalo::algebra

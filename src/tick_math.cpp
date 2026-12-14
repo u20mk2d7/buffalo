@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <optional>
 
 #ifdef __SIZEOF_INT128__
@@ -28,23 +29,11 @@ buffalo::algebra::priceToTick(double price, double tickSize)
 
 double buffalo::algebra::tickToPrice(buffalo::algebra::PriceTicks priceTicks,
                                      double tickSize)
-{ return priceTicks.ticks * tickSize; }
-
-double buffalo::algebra::notionalCurrency(PriceTicks p, QtyLots q,
-                                          double tickSize, double lotSize)
 {
-<<<<<<< HEAD
-  const __int128 prod = static_cast<__int128>(p.ticks * q.lots);
-  double unitVal = tickSize * lotSize;
-
-  return;
+  return static_cast<double>(priceTicks.ticks) * static_cast<double>(tickSize);
 }
 
-=======
-  return static_cast<double>(priceTicks.ticks) * tickSize;
-}
-
-double notionalCurrency(buffalo::algebra::PriceTicks p,
+double buffalo::algebra::notionalCurrency(buffalo::algebra::PriceTicks p,
                         buffalo::algebra::QtyLots q, double tickSize,
                         double lotSize)
 {
@@ -58,5 +47,4 @@ double notionalCurrency(buffalo::algebra::PriceTicks p,
   return price * amount;
 }
 
->>>>>>> 5c9ed65 (update)
 #endif // __SIZEOF_INT128__

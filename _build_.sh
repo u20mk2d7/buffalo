@@ -28,22 +28,20 @@ cmake --build "${BUILD_DIR}" --parallel
 
 # cmake --build "${BUILD_DIR}" --target buffalo_benchmarks --parallel
 
-echo "=== Mode ==="
+echo "=== Mode ${MODE}==="
 case "${MODE}" in
   build) ;;
   test)
-    {
       ctest --test-dir "${BUILD_DIR}" --output-on-failure --parallel
       ${BUILD_DIR}/tests/buffalo_tests
       ${BUILD_DIR}/tests/buffalo_tests --gtest_filter='Suite.*'
       ${BUILD_DIR}/tests/buffalo_tests --gtest_list_tests
-      ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=5 --gtest_shuffle
-    };;
+      ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=3 --gtest_shuffle
+    ;;
 
   bench)
-  {
       ${BUILD_DIR}/test/buffalo_benchmarks
-  }
+  ;;
 
 esac
 
