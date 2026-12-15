@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <optional>
 
-namespace buffalo::algebra
+namespace math::algebra
 {
 
 struct PriceTicks
@@ -36,4 +36,4 @@ double tickToPrice(PriceTicks p, double tickSize);
 double notionalCurrency(PriceTicks p, QtyLots q, double tickSize,
                         double lotSize = 1.0);
 
-} // namespace buffalo::algebra
+} // namespace math::algebra
