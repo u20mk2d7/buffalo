@@ -34,8 +34,8 @@ double buffalo::algebra::tickToPrice(buffalo::algebra::PriceTicks priceTicks,
 }
 
 double buffalo::algebra::notionalCurrency(buffalo::algebra::PriceTicks p,
-                        buffalo::algebra::QtyLots q, double tickSize,
-                        double lotSize)
+                                          buffalo::algebra::QtyLots q,
+                                          double tickSize, double lotSize)
 {
   const __int128 testInt128 =
       static_cast<__int128>(p.ticks) * static_cast<__int128>(q.lots);
