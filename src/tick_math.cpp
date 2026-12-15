@@ -7,8 +7,8 @@
 
 #ifdef __SIZEOF_INT128__
 
-std::optional<buffalo::algebra::PriceTicks>
-buffalo::algebra::priceToTick(double price, double tickSize)
+std::optional<math::algebra::PriceTicks>
+math::algebra::priceToTick(double price, double tickSize)
 {
   if (!std::isfinite(price) || !std::isfinite(tickSize) || tickSize <= 0.0)
   {
@@ -27,20 +27,20 @@ buffalo::algebra::priceToTick(double price, double tickSize)
   return PriceTicks{static_cast<std::int64_t>(scaled)};
 }
 
-double buffalo::algebra::tickToPrice(buffalo::algebra::PriceTicks priceTicks,
-                                     double tickSize)
+double math::algebra::tickToPrice(math::algebra::PriceTicks priceTicks,
+                                  double tickSize)
 {
   return static_cast<double>(priceTicks.ticks) * static_cast<double>(tickSize);
 }
 
-double buffalo::algebra::notionalCurrency(buffalo::algebra::PriceTicks p,
-                                          buffalo::algebra::QtyLots q,
-                                          double tickSize, double lotSize)
+double math::algebra::notionalCurrency(math::algebra::PriceTicks p,
+                                       math::algebra::QtyLots q,
+                                       double tickSize, double lotSize)
 {
   const __int128 testInt128 =
       static_cast<__int128>(p.ticks) * static_cast<__int128>(q.lots);
 
-  const double price = buffalo::algebra::tickToPrice(p, tickSize);
+  const double price = math::algebra::tickToPrice(p, tickSize);
   const double amount =
       static_cast<double>(q.lots) * static_cast<double>(lotSize);
 
