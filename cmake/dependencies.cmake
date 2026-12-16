@@ -11,7 +11,6 @@ endif()
 
 find_package(flatbuffers REQUIRED)
 find_package(Armadillo REQUIRED)
-find_package(flatbuffers REQUIRED)
 find_package(mlpack REQUIRED)
 find_package(cereal REQUIRED)
 
