@@ -6,9 +6,10 @@
 #include <optional>
 
 #ifdef __SIZEOF_INT128__
+namespace math::algebra
+{
 
-std::optional<math::algebra::PriceTicks>
-math::algebra::priceToTick(double price, double tickSize)
+std::optional<PriceTicks> priceToTick(double price, double tickSize)
 {
   if (!std::isfinite(price) || !std::isfinite(tickSize) || tickSize <= 0.0)
   {
@@ -27,24 +28,23 @@ math::algebra::priceToTick(double price, double tickSize)
   return PriceTicks{static_cast<std::int64_t>(scaled)};
 }
 
-double math::algebra::tickToPrice(math::algebra::PriceTicks priceTicks,
-                                  double tickSize)
+double tickToPrice(PriceTicks priceTicks, double tickSize)
 {
   return static_cast<double>(priceTicks.ticks) * static_cast<double>(tickSize);
 }
 
-double math::algebra::notionalCurrency(math::algebra::PriceTicks p,
-                                       math::algebra::QtyLots q,
-                                       double tickSize, double lotSize)
+double notionalCurrency(PriceTicks p, QtyLots q, double tickSize,
+                        double lotSize)
 {
   const __int128 testInt128 =
       static_cast<__int128>(p.ticks) * static_cast<__int128>(q.lots);
 
-  const double price = math::algebra::tickToPrice(p, tickSize);
+  const double price = tickToPrice(p, tickSize);
   const double amount =
       static_cast<double>(q.lots) * static_cast<double>(lotSize);
 
   return price * amount;
 }
 
+} // namespace math::algebra
 #endif // __SIZEOF_INT128__

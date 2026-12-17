@@ -25,6 +25,7 @@ cmake -S . -B "${BUILD_DIR}" -G Ninja \
 
 echo "=== Build ==="
 cmake --build "${BUILD_DIR}" --parallel
+ln -sf ${BUILD_DIR}/compile_commands.json compile_commands.json
 
 # cmake --build "${BUILD_DIR}" --target buffalo_benchmarks --parallel
 
@@ -32,11 +33,14 @@ echo "=== Mode ${MODE}==="
 case "${MODE}" in
   build) ;;
   test)
-      ctest --test-dir "${BUILD_DIR}" --output-on-failure --parallel
-      ${BUILD_DIR}/tests/buffalo_tests
-      ${BUILD_DIR}/tests/buffalo_tests --gtest_filter='Suite.*'
-      ${BUILD_DIR}/tests/buffalo_tests --gtest_list_tests
-      ${BUILD_DIR}/tests/buffalo_tests --gtest_repeat=3 --gtest_shuffle
+    ctest --test-dir "${BUILD_DIR}" --output-on-failure --parallel
+    for bin in "${BUILD_DIR}/tests"/*; do
+      [[ -f "$bin" && -x "$bin" ]] || continue
+      "$bin"
+      "$bin" --gtest_filter='Suite.*'
+      "$bin" --gtest_list_tests
+      "$bin" --gtest_repeat=3 --gtest_shuffle
+    done
     ;;
 
   bench)
@@ -45,4 +49,3 @@ case "${MODE}" in
 
 esac
 
-ln -sf ${BUILD_DIR}/compile_commands.json compile_commands.json

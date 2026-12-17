@@ -1,7 +1,9 @@
 #include "tick_math.hpp"
+
 #include <cmath>
-#include <gtest/gtest.h>
 #include <optional>
+
+#include <gtest/gtest.h>
 
 using math::algebra::PriceTicks;
 using math::algebra::priceToTick;
